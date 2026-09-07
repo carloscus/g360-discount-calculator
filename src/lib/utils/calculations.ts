@@ -266,8 +266,11 @@ export function isValidPercentage(
  * @returns Valor redondeado
  */
 export function roundToDecimals(value: number, decimals: number = 2): number {
-  const factor = Math.pow(10, decimals);
-  return Math.round(value * factor) / factor;
+  const n = Number(Number(value).toPrecision(12));
+  if (!isFinite(n)) return n;
+  const scaled = String(n).includes('e') ? n * Math.pow(10, decimals) : Number(n + 'e' + decimals);
+  const sign = scaled < 0 ? -1 : 1;
+  return Number(sign * Math.round(Math.abs(scaled)) + 'e-' + decimals);
 }
 
 /**
