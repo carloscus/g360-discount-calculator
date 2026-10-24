@@ -1,38 +1,32 @@
+@import './styles/g360-tokens.css';
 /* ========================================
     Calculadora de Descuentos G360
     SvelteKit + TypeScript + Tailwind v4
     ======================================== */
 
 @import "tailwindcss";
+@import './styles/g360-tokens.tailwind.css';
+@import './styles/g360-tokens.tailwind.css';
 
 /* ========================================
     Variables CSS G360 - Sistema de Diseño
     ======================================== */
 :root {
-  /* Colores G360 */
-  --g360-bg: #0b1220;
-  --g360-surface: #151e2e;
-  --g360-accent: #00d084;
-  --g360-text: #f0f4f8;
-  --g360-muted: #94a3b8;
   --g360-neon-green: #00ff88;
   --g360-neon-blue: #00d4ff;
   --g360-neon-purple: #a855f7;
-
-   /* Colores semánticos */
+  /* Colores semánticos */
    --primary-color: var(--g360-accent);
-   --success-color: #10b981;
-   --danger-color: #ef4444;
-   --warning-color: #f59e0b;
-   --info-color: #06b6d4;
-
-   /* Colores de texto semánticos para accesibilidad */
+  --success-color: #10b981;
+  --danger-color: #ef4444;
+  --warning-color: #f59e0b;
+  --info-color: #06b6d4;
+  /* Colores de texto semánticos para accesibilidad */
    --text-success: var(--g360-accent);
-   --text-highlight: var(--g360-neon-purple);
-   --text-target: #8b5cf6;
-   --text-info: var(--info-color);
-   --text-igv: #3b82f6;
-
+  --text-highlight: var(--g360-neon-purple);
+  --text-target: #8b5cf6;
+  --text-info: var(--info-color);
+  --text-igv: #3b82f6;
   /* Tipografía G360 - Escala Normalizada */
   --font-xs: 0.75rem;
   --font-sm: 0.85rem;
@@ -42,15 +36,10 @@
   --font-xl: 1.35rem;
   --font-2xl: 1.6rem;
   --font-3xl: 1.85rem;
-  
   --weight-normal: 400;
   --weight-medium: 600;
   --weight-bold: 700;
   --weight-extrabold: 800;
-  
-  --g360-font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
-  --g360-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-
   /* Alturas normalizadas */
   --height-xs: 32px;
   --height-sm: 36px;
@@ -58,19 +47,16 @@
   --height-lg: 48px;
   --height-xl: 52px;
   --height-2xl: 60px;
-
   /* Espaciado */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 0.75rem;
   --space-lg: 1rem;
-
   /* Efectos Base */
   --glass-blur: 16px;
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-
   /* Variables de respaldo (Fallback) para evitar pantalla en blanco */
   --theme-bg: var(--g360-bg);
   --theme-surface: var(--g360-surface);
@@ -152,11 +138,11 @@ html {
 /* Responsivo: ajustar alturas para pantallas pequeñas */
 @media (max-width: 700px) {
   :root {
-    --height-md: 40px;
-    --height-lg: 44px;
-    --height-xl: 48px;
-    --height-2xl: 56px;
-  }
+  --height-md: 40px;
+  --height-lg: 44px;
+  --height-xl: 48px;
+  --height-2xl: 56px;
+}
 }
 
 /* Responsivo extra: pantallas muy pequeñas */
@@ -166,11 +152,11 @@ html {
   }
   
   :root {
-    --height-md: 36px;
-    --height-lg: 40px;
-    --height-xl: 44px;
-    --height-2xl: 52px;
-  }
+  --height-md: 36px;
+  --height-lg: 40px;
+  --height-xl: 44px;
+  --height-2xl: 52px;
+}
 }
 
 /* ========================================

@@ -1,55 +1,37 @@
+@import './../styles/g360-tokens.css';
 /* G360 Theme - Variables CSS para el ecosistema */
 /* Sistema de diseño unificado G360 */
 
 :root {
-  /* Colores base G360 - Versión moderna */
-  --g360-bg: #0b1220;
-  --g360-surface: #151e2e;
   --g360-surface-glass: rgba(21, 30, 46, 0.75);
-  --g360-accent: #00d084;
   --g360-glow: rgba(0, 208, 132, 0.4);
-  --g360-text: #f0f4f8;
-  --g360-muted: #94a3b8;
-  --g360-border: rgba(255, 255, 255, 0.1);
-
   /* Colores semánticos G360 */
   --primary-color: #00d084;
   --success-color: #10b981;
   --danger-color: #ef4444;
   --warning-color: #f59e0b;
   --info-color: #06b6d4;
-
   /* Neons G360 */
   --g360-neon-green: #00ff88;
   --g360-neon-blue: #00d4ff;
   --g360-neon-purple: #a855f7;
-
   /* Colores especificos por skill */
   --g360-apt: #10b981;
   --g360-qc: #f59e0b;
   --g360-ves: #06b6d4;
-
   /* Layout */
   --g360-sidebar: 280px;
   --g360-gap: 16px;
-  --g360-radius: 16px;
-  --g360-radius-sm: 8px;
   --g360-radius-lg: 24px;
-
-  /* Tipografia */
-  --g360-font: 'Inter', sans-serif;
-  --g360-font-mono: 'JetBrains Mono', monospace;
   --g360-xs: 0.75rem;
   --g360-sm: 0.875rem;
   --g360-base: 1rem;
   --g360-lg: 1.125rem;
   --g360-xl: 1.25rem;
-
   /* Animaciones */
   --g360-duration-fast: 0.2s;
   --g360-duration-normal: 0.3s;
   --g360-duration-slow: 0.5s;
-
   /* Efectos */
   --glass-blur: 16px;
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
