@@ -9,7 +9,9 @@
 
 import type { Discount, DiscountResult, PricingResult } from '../types';
 import { IVA_RATE } from '../types';
-import { parseNumber } from './formatting';
+import { parseNumber, roundToDecimals } from './formatting';
+
+export { roundToDecimals } from './formatting';
 
 // ========================================
 // Cálculos de Descuentos Sin Precio Original
@@ -219,6 +221,11 @@ export function calculatePricingResults(
   sellingPrice: number,
   includeIVA: boolean = false
 ): PricingResult {
+  // Defensa en profundidad: si sellingPrice no es finito (Infinity/NaN), tratarlo como 0
+  // para evitar propagar valores inválidos a margin, markup, IVA y ganancias.
+  if (!isFinite(sellingPrice)) {
+    sellingPrice = 0;
+  }
   const grossMargin = calculateMargin(cost, sellingPrice);
   const markup = calculateMarkup(cost, sellingPrice);
   const ivaAmount = calculateIVAAmount(sellingPrice);
@@ -257,20 +264,6 @@ export function isValidPercentage(
   max: number = 100
 ): boolean {
   return percentage >= min && percentage <= max;
-}
-
-/**
- * Redondea un número a decimales específicos
- * @param value - Valor a redondear
- * @param decimals - Número de decimales
- * @returns Valor redondeado
- */
-export function roundToDecimals(value: number, decimals: number = 2): number {
-  const n = Number(Number(value).toPrecision(12));
-  if (!isFinite(n)) return n;
-  const scaled = String(n).includes('e') ? n * Math.pow(10, decimals) : Number(n + 'e' + decimals);
-  const sign = scaled < 0 ? -1 : 1;
-  return Number(sign * Math.round(Math.abs(scaled)) + 'e-' + decimals);
 }
 
 /**

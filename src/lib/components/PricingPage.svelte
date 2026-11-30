@@ -16,6 +16,7 @@
   let markup = 0;
   let price = 0;
   let inputModeIGV = false;
+  let includeIGV = true;
   let results: PricingResult = {
     sellingPrice: 0,
     grossMargin: 0,
@@ -61,6 +62,7 @@
     markup = state.markup;
     price = state.price;
     inputModeIGV = state.inputModeIGV;
+    includeIGV = state.includeIGV ?? true;
   });
 
   pricingResults.subscribe(value => {
@@ -118,6 +120,10 @@
   function handleInputModeToggle() {
     pricingStore.setInputModeIGV(!inputModeIGV);
     onShowToast(inputModeIGV ? 'Ingreso: Neto' : 'Ingreso: con IGV', 'info');
+  }
+
+  function handleIncludeIGVToggle(enabled: boolean) {
+    pricingStore.setIncludeIGV(enabled);
   }
 
   function processValue(val: string): number {

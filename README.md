@@ -30,6 +30,7 @@
 ### Características Principales
 
 - **Descuentos Consecutivos** (15%+10%+3% = 25.80%)
+- **Redondeo estilo Excel** - `REDONDEAR` half-up decimal (`25+5+2 = 30.175 → 30.18`), idéntico a Excel en todos los casos límite
 - **Dual Guardar + WhatsApp** - Guarda y comparte en un paso
 - **Historial con Selección** - Selecciona registros para compartir
 - **Filtros** - Busca por cliente, código u observación
@@ -394,6 +395,12 @@ npx gh-pages -d build -t true
 - Cualquier servidor estático
 
 ## 📋 Changelog
+
+### v2.5.1 (2026-09-07)
+- 🐛 **Redondeo compatible con Excel** - `roundToDecimals()` ahora replica `REDONDEAR` de Excel: half-up decimal con half-away-from-zero
+- 🔬 **Precisión decimal** - Normalización con `toPrecision(12)` + escalado por notación `e` elimina el ruido de punto flotante binario
+- ✅ **Verificado** - `25+5+2 → 30.18` (antes 30.17), `15+10+3 → 25.80`, `1.005 → 1.01`, `2.675 → 2.68`, negativos half-away-from-zero
+- 🚀 **Deploy** - Verificado en producción (GitHub Actions + chunk publicado)
 
 ### v2.5.0 (2026-08-15)
 - 🛡️ **Seguridad endurecida** - `noopener,noreferrer` en `window.open`, validación de descuentos al cargar localStorage

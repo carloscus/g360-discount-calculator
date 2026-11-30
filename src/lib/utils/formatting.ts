@@ -9,6 +9,10 @@
 
 import { CURRENCY_SYMBOL, CURRENCY_CODE } from '../types';
 
+// roundToDecimals está definido en este módulo (ver más abajo).
+// Se importaba previamente desde calculations.ts, lo que generaba un
+// import circular: calculations <- formatting <- calculations. Ya no importa.
+
 // ========================================
 // Formateo de Moneda Peruana (Soles)
 // ========================================
@@ -53,7 +57,7 @@ export function formatCurrencyCompact(value: number): string {
  * @returns String formateado (ej: "25.80%")
  */
 export function formatPercentage(value: number, decimals: number = 2): string {
-  return `${value.toFixed(decimals)}%`;
+  return `${roundToDecimals(value, decimals).toFixed(decimals)}%`;
 }
 
 /**
@@ -65,7 +69,7 @@ export function formatPercentageCompact(value: number): string {
   if (Number.isInteger(value)) {
     return `${value}%`;
   }
-  return `${value.toFixed(1)}%`;
+  return `${roundToDecimals(value, 1).toFixed(1)}%`;
 }
 
 // ========================================
@@ -213,3 +217,17 @@ export function formatFinalPriceText(finalPrice: number): string {
 export const LOCALE = 'es-PE';
 export const DECIMAL_PLACES = 2;
 export const COMPACT_THRESHOLD = 1000;
+
+/**
+ * Redondea un número a decimales específicos
+ * @param value - Valor a redondear
+ * @param decimals - Número de decimales
+ * @returns Valor redondeado
+ */
+export function roundToDecimals(value: number, decimals: number = 2): number {
+  const n = Number(Number(value).toPrecision(12));
+  if (!isFinite(n)) return n;
+  const scaled = String(n).includes('e') ? n * Math.pow(10, decimals) : Number(n + 'e' + decimals);
+  const sign = scaled < 0 ? -1 : 1;
+  return Number(sign * Math.round(Math.abs(scaled)) + 'e-' + decimals);
+}

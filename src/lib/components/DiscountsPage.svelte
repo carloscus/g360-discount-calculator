@@ -10,7 +10,7 @@
   import HistoryModal from './HistoryModal.svelte';
   import ObservationModal from './ObservationModal.svelte';
   import { IVA_RATE } from '../types';
-  import { formatCurrency } from '../utils/formatting';
+  import { formatCurrency, roundToDecimals } from '../utils/formatting';
   import { fly } from 'svelte/transition';
   import { quadOut } from 'svelte/easing';
   
@@ -224,7 +224,7 @@
      const now = new Date();
      const fecha = now.toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' });
      // Usar la constante de IGV para mayor precisión
-     const finalConIGV = results.finalPrice * (1 + IVA_RATE);
+     const finalConIGV = roundToDecimals(results.finalPrice * (1 + IVA_RATE), 2);
      
      let message = `📊 *DESCUENTO REAL* - ${fecha}\n`;
      message += `─────────────────────\n`;
@@ -288,7 +288,7 @@
   }
 
   function copyIgvResult() {
-    navigator.clipboard.writeText(igvModalResult.toFixed(4));
+    navigator.clipboard.writeText(roundToDecimals(igvModalResult, 4).toFixed(4));
     onShowToast('Resultado copiado al portapapeles', 'success');
   }
 </script>
@@ -380,7 +380,7 @@
 
   <!-- Modal Slide IGV -->
   {#if showIgvModal}
-  <div class="igv-modal-overlay" on:click|self={() => showIgvModal = false} on:keydown={(e) => e.key === 'Escape' && (showIgvModal = false)} role="button" tabindex="0" aria-label="Cerrar calculadora IGV">
+  <div class="igv-modal-overlay" role="dialog" aria-modal="true" aria-label="Calculadora IGV" tabindex="-1" on:click|self={() => showIgvModal = false} on:keydown={(e) => e.key === 'Escape' && (showIgvModal = false)}>
     <div class="igv-modal-panel" transition:fly={{ x: 400, duration: 250, easing: quadOut }}>
       <div class="igv-modal-header">
         <h3 class="igv-modal-title">Calculadora IGV</h3>

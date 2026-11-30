@@ -17,7 +17,8 @@ const config = {
       base: '/g360-discount-calculator'
     },
     prerender: {
-      entries: ['*']
+      entries: ['*'],
+      handleHttpError: 'warn'
     }
   }
 };

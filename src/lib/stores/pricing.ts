@@ -23,7 +23,7 @@ function createPricingStore() {
     margin: savedState?.margin || 35,
     markup: savedState?.markup || 0,
     price: savedState?.price || 0,
-    includeIGV: true,
+    includeIGV: savedState?.includeIGV ?? savedState?.includeIVA ?? true,
     inputModeIGV: savedState?.inputModeIGV || false
   };
 
@@ -33,6 +33,11 @@ function createPricingStore() {
     subscribe,
     setMode: (mode: PricingMode) => update(state => {
       const s = { ...state, mode };
+      saveToStorage(s);
+      return s;
+    }),
+    setIncludeIGV: (enabled: boolean) => update(state => {
+      const s = { ...state, includeIGV: enabled };
       saveToStorage(s);
       return s;
     }),
@@ -92,7 +97,7 @@ export const pricingResults = derived(
     } else {
       sellingPrice = $store.price;
     }
-    return calculatePricingResults($store.cost, sellingPrice, true);
+    return calculatePricingResults($store.cost, sellingPrice, $store.includeIGV);
   }
 );
 
