@@ -494,3 +494,9 @@ Este proyecto forma parte de la familia de microherramientas **G360** para apoyo
 **Autor**: Carlos Cusi
 **Desarrollo**: Con asistencia de herramientas de código IA (Vibe Code)
 **Powered by**: [g360-signature](https://github.com/carloscus/g360-signature)
+
+
+## Licencia
+
+Este proyecto se distribuye bajo la licencia [MIT](LICENSE).
+
