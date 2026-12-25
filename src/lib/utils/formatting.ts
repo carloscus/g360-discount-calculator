@@ -219,15 +219,105 @@ export const DECIMAL_PLACES = 2;
 export const COMPACT_THRESHOLD = 1000;
 
 /**
- * Redondea un número a decimales específicos
+ * Incrementa en 1 una cadena de dígitos decimales con acarreo.
+ * Ejemplos: "999" -> "1000", "0" -> "1", "129" -> "130".
+ * @param digits - Cadena de dígitos decimales
+ * @returns Cadena incrementada con acarreo
+ */
+function incrementarDecimal(digits: string): string {
+  let i = digits.length - 1;
+  let acarreo = 1;
+  const out = digits.split('');
+  while (i >= 0 && acarreo) {
+    const n = Number(out[i]) + acarreo;
+    out[i] = String(n % 10);
+    acarreo = n >= 10 ? 1 : 0;
+    i -= 1;
+  }
+  if (acarreo) out.unshift('1');
+  return out.join('');
+}
+
+/**
+ * Redondea un número a decimales específicos con semántica
+ * ROUND_HALF_UP away-from-zero (contrato G360 §Redondeo).
+ *
+ * Trabaja sobre la representación decimal corta del valor absoluto
+ * (sin `toPrecision`) para evitar que la representación binaria de los
+ * floats distorsione empates como 2.675 -> 2.68 o 1.005 -> 1.01.
+ * Los empates se alejan de cero, nunca "redondeo al par" (banker's).
  * @param value - Valor a redondear
- * @param decimals - Número de decimales
+ * @param decimals - Número de decimales (entero >= 0)
  * @returns Valor redondeado
  */
 export function roundToDecimals(value: number, decimals: number = 2): number {
-  const n = Number(Number(value).toPrecision(12));
-  if (!isFinite(n)) return n;
-  const scaled = String(n).includes('e') ? n * Math.pow(10, decimals) : Number(n + 'e' + decimals);
-  const sign = scaled < 0 ? -1 : 1;
-  return Number(sign * Math.round(Math.abs(scaled)) + 'e-' + decimals);
+  if (!Number.isInteger(decimals) || decimals < 0 || decimals > 20) {
+    throw new RangeError(`decimals debe ser entero entre 0 y 20, recibido: ${decimals}`);
+  }
+
+  if (!Number.isFinite(value)) return value;
+
+  const negativo = value < 0 || Object.is(value, -0);
+
+  // Repr decimal corta del valor absoluto (puede traer notación 'e')
+  let s = Math.abs(value).toString();
+
+  let intPart = '';
+  let fracPart = '';
+  let exp = 0;
+
+  const eIndex = s.indexOf('e');
+  if (eIndex !== -1) {
+    exp = Number(s.slice(eIndex + 1));
+    s = s.slice(0, eIndex);
+  }
+
+  const dotIndex = s.indexOf('.');
+  if (dotIndex !== -1) {
+    intPart = s.slice(0, dotIndex);
+    fracPart = s.slice(dotIndex + 1);
+  } else {
+    intPart = s;
+    fracPart = '';
+  }
+
+  // digits = toda la secuencia de dígitos significativos del valor absoluto
+  const digits = intPart + fracPart;
+  // pd = posición del punto decimal dentro de `digits` (0-indexado desde el inicio)
+  const pd = intPart.length + exp;
+  // K = dígitos a conservar desde el inicio de `digits`
+  const K = pd + decimals;
+
+  let P: string;
+  if (K >= digits.length) {
+    // Sin descartados, sin incremento: rellenar con ceros a la derecha
+    P = digits + '0'.repeat(K - digits.length);
+  } else if (K > 0) {
+    P = digits.slice(0, K);
+    const siguiente = digits[K];
+    if (siguiente >= '5') {
+      P = incrementarDecimal(P);
+    }
+  } else if (K === 0) {
+    P = '0';
+    const siguiente = digits[0];
+    if (siguiente >= '5') {
+      P = '1';
+    }
+  } else {
+    // K < 0: el primer dígito relevante queda por debajo de la precisión
+    P = '0';
+  }
+
+  // Reconstruir con el punto en P.length - decimals (recalculado tras acarreo)
+  let txt: string;
+  if (decimals === 0) {
+    txt = P;
+  } else if (P.length <= decimals) {
+    txt = '0.' + '0'.repeat(decimals - P.length) + P;
+  } else {
+    txt = P.slice(0, P.length - decimals) + '.' + P.slice(P.length - decimals);
+  }
+
+  return Number((negativo ? '-' : '') + txt);
 }
